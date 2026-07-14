@@ -1,0 +1,24 @@
+# Python caches and local runtime files
+__pycache__/
+*.py[cod]
+.matplotlib/
+
+# Original/raw datasets
+Dataset_Original.h5
+*.h5
+*.hdf5
+
+# Generated datasets and caches
+doppler_iq_csv_outputs*/
+speed_spectrogram_dataset/
+raw_iq_1d_cnn_cache/
+
+# Generated CSV outputs
+*.csv
+
+# Temporary build/report workspace
+tmp/
+
+# Local OS/editor noise
+.DS_Store
+Thumbs.db
