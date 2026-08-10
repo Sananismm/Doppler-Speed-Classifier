@@ -1,0 +1,58 @@
+{
+  "experiment_name": "original_bands",
+  "description": "Synthetic feasibility study using the original six separated Doppler bands.",
+  "project_root": "..",
+  "data": {
+    "source_h5": "Dataset_Original.h5",
+    "dataset_dir": "doppler_iq_csv_outputs_normal",
+    "sample_rate_hz": 1000000.0,
+    "carrier_frequency_hz": 433000000.0,
+    "input_samples": 8192,
+    "class_names": ["stationary", "very_low", "low", "medium", "high", "very_high"],
+    "classes": [
+      {"class_id": 0, "class_name": "stationary", "velocity_min_kmh": 0.0, "velocity_max_kmh": 0.0, "velocity_mean_kmh": 0.0, "velocity_std_kmh": 0.0},
+      {"class_id": 1, "class_name": "very_low", "velocity_min_kmh": 5.0, "velocity_max_kmh": 15.0, "velocity_mean_kmh": 10.0, "velocity_std_kmh": 1.5},
+      {"class_id": 2, "class_name": "low", "velocity_min_kmh": 25.0, "velocity_max_kmh": 35.0, "velocity_mean_kmh": 30.0, "velocity_std_kmh": 1.5},
+      {"class_id": 3, "class_name": "medium", "velocity_min_kmh": 70.0, "velocity_max_kmh": 90.0, "velocity_mean_kmh": 80.0, "velocity_std_kmh": 3.0},
+      {"class_id": 4, "class_name": "high", "velocity_min_kmh": 120.0, "velocity_max_kmh": 160.0, "velocity_mean_kmh": 140.0, "velocity_std_kmh": 7.0},
+      {"class_id": 5, "class_name": "very_high", "velocity_min_kmh": 200.0, "velocity_max_kmh": 260.0, "velocity_mean_kmh": 230.0, "velocity_std_kmh": 10.0}
+    ]
+  },
+  "split": {
+    "method": "random_grouped_by_original_frame",
+    "train_fraction": 0.70,
+    "validation_fraction": 0.15,
+    "test_fraction": 0.15,
+    "seed": 42
+  },
+  "preprocessing": {
+    "remove_dc": true,
+    "normalize_rms": true,
+    "representation": "iq",
+    "epsilon": 1e-12
+  },
+  "training": {
+    "seeds": [11, 22, 33, 44, 55],
+    "batch_size": 32,
+    "epochs": 50,
+    "learning_rate": 0.001,
+    "weight_decay": 0.0001,
+    "dropout_rate": 0.40,
+    "input_noise_stddev": 0.01,
+    "early_stopping_patience": 8,
+    "validation_monitor": "val_loss"
+  },
+  "robustness": {
+    "snr_db": [-10, -5, 0, 5, 10, 15, 20, 30],
+    "cfo_hz": [-500, -250, -100, 0, 100, 250, 500],
+    "phase_offset": true,
+    "timing_shift_samples": [-8, -4, 0, 4, 8],
+    "gain_db": [-12, -6, 0, 6, 12],
+    "fading": ["none", "rayleigh", "rician"]
+  },
+  "reporting": {
+    "bootstrap_replicates": 2000,
+    "confidence_level": 0.95,
+    "output_root": "outputs/experiments/original_bands"
+  }
+}

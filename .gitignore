@@ -1,7 +1,10 @@
-# Python caches and local runtime files
+# Python caches and local runtimes
 __pycache__/
 *.py[cod]
 .matplotlib/
+.pytest_cache/
+.runtime_pkgs/
+cuda-env/
 
 # Original/raw datasets
 Dataset_Original.h5
@@ -12,6 +15,13 @@ Dataset_Original.h5
 doppler_iq_csv_outputs*/
 speed_spectrogram_dataset/
 raw_iq_1d_cnn_cache/
+test_inputs/
+
+# Generated experiment and report directories
+outputs/
+output/
+metrics/
+models/
 
 # Generated CSV outputs
 *.csv
@@ -19,6 +29,14 @@ raw_iq_1d_cnn_cache/
 # Temporary build/report workspace
 tmp/
 
+# Local editor/Office lock files
+~$*
+
 # Local OS/editor noise
 .DS_Store
 Thumbs.db
+
+# Presentation bundle is intentionally versioned, including its CSV tables.
+!presentation/
+!presentation/**
+!presentation/**/*.csv

@@ -1,0 +1,605 @@
+{
+  "config": {
+    "_config_path": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model\\configs\\improved_cnn.json",
+    "data": {
+      "carrier_frequency_hz": 433000000.0,
+      "class_names": [
+        "stationary",
+        "very_low",
+        "low",
+        "medium",
+        "high",
+        "very_high"
+      ],
+      "classes": [
+        {
+          "class_id": 0,
+          "class_name": "stationary",
+          "velocity_max_kmh": 0.0,
+          "velocity_mean_kmh": 0.0,
+          "velocity_min_kmh": 0.0,
+          "velocity_std_kmh": 0.0
+        },
+        {
+          "class_id": 1,
+          "class_name": "very_low",
+          "velocity_max_kmh": 15.0,
+          "velocity_mean_kmh": 10.0,
+          "velocity_min_kmh": 5.0,
+          "velocity_std_kmh": 1.5
+        },
+        {
+          "class_id": 2,
+          "class_name": "low",
+          "velocity_max_kmh": 35.0,
+          "velocity_mean_kmh": 30.0,
+          "velocity_min_kmh": 25.0,
+          "velocity_std_kmh": 1.5
+        },
+        {
+          "class_id": 3,
+          "class_name": "medium",
+          "velocity_max_kmh": 90.0,
+          "velocity_mean_kmh": 80.0,
+          "velocity_min_kmh": 70.0,
+          "velocity_std_kmh": 3.0
+        },
+        {
+          "class_id": 4,
+          "class_name": "high",
+          "velocity_max_kmh": 160.0,
+          "velocity_mean_kmh": 140.0,
+          "velocity_min_kmh": 120.0,
+          "velocity_std_kmh": 7.0
+        },
+        {
+          "class_id": 5,
+          "class_name": "very_high",
+          "velocity_max_kmh": 260.0,
+          "velocity_mean_kmh": 230.0,
+          "velocity_min_kmh": 200.0,
+          "velocity_std_kmh": 10.0
+        }
+      ],
+      "dataset_dir": "doppler_iq_csv_outputs_normal",
+      "input_samples": 8192,
+      "sample_rate_hz": 1000000.0,
+      "source_h5": "Dataset_Original.h5"
+    },
+    "description": "PyTorch improved 1D CNN with validation-based early stopping and protected untouched-test evaluation.",
+    "experiment_name": "improved_cnn_gpu",
+    "preprocessing": {
+      "epsilon": 1e-12,
+      "normalize_rms": true,
+      "remove_dc": true,
+      "representation": "iq"
+    },
+    "project_root": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model",
+    "pytorch": {
+      "architecture": "ImprovedCNN1D",
+      "cache_dir": "outputs/experiments/original_bands/cache",
+      "output_root": "outputs/gpu_training"
+    },
+    "reporting": {
+      "bootstrap_replicates": 2000,
+      "confidence_level": 0.95,
+      "output_root": "outputs/experiments/original_bands"
+    },
+    "robustness": {
+      "cfo_hz": [
+        -500,
+        -250,
+        -100,
+        0,
+        100,
+        250,
+        500
+      ],
+      "fading": [
+        "none",
+        "rayleigh",
+        "rician"
+      ],
+      "gain_db": [
+        -12,
+        -6,
+        0,
+        6,
+        12
+      ],
+      "phase_offset": true,
+      "snr_db": [
+        -10,
+        -5,
+        0,
+        5,
+        10,
+        15,
+        20,
+        30
+      ],
+      "timing_shift_samples": [
+        -8,
+        -4,
+        0,
+        4,
+        8
+      ]
+    },
+    "split": {
+      "method": "random_grouped_by_original_frame",
+      "seed": 42,
+      "test_fraction": 0.15,
+      "train_fraction": 0.7,
+      "validation_fraction": 0.15
+    },
+    "training": {
+      "batch_size": 128,
+      "deterministic": true,
+      "device": "auto",
+      "dropout_rate": 0.4,
+      "early_stopping_min_delta": 0.001,
+      "early_stopping_patience": 6,
+      "epochs": 50,
+      "gradient_clipping": 1.0,
+      "input_noise_stddev": 0.01,
+      "learning_rate": 0.001,
+      "max_epochs": 40,
+      "mixed_precision": true,
+      "monitor_metric": "val_macro_f1",
+      "monitor_mode": "max",
+      "num_workers": 0,
+      "scheduler": {
+        "factor": 0.5,
+        "min_lr": 1e-06,
+        "name": "reduce_on_plateau",
+        "patience": 2
+      },
+      "seed": 11,
+      "seeds": [
+        11,
+        22,
+        33,
+        44,
+        55
+      ],
+      "validation_monitor": "val_loss",
+      "weight_decay": 0.0001
+    }
+  },
+  "config_path": "configs\\improved_cnn.json",
+  "git_commit": "d16ca74b28ec89232018e4feb5c7736f69c79a1e",
+  "hardware": {
+    "cuda_available": true,
+    "cuda_version_used_by_torch": "13.0",
+    "gpu_compute_capability": "12.0",
+    "gpu_memory_bytes": 8546484224,
+    "gpu_memory_gib": 7.95953369140625,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "mixed_precision_enabled": true,
+    "python_torch_version": "2.12.1+cu130",
+    "selected_device": "cuda"
+  },
+  "machine": "AMD64",
+  "model_name": "ImprovedCNN1D",
+  "packages": {
+    "h5py": "3.16.0",
+    "matplotlib": "3.11.1",
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "scikit-learn": "1.9.0",
+    "torch": "2.12.1+cu130"
+  },
+  "platform": "Windows-10-10.0.26200-SP0",
+  "processor": "AMD64 Family 25 Model 117 Stepping 2, AuthenticAMD",
+  "python_version": "3.11.5 (tags/v3.11.5:cce6ba9, Aug 24 2023, 14:38:34) [MSC v.1936 64 bit (AMD64)]",
+  "run_dir": "outputs\\gpu_training\\improved_cnn_seed_11",
+  "seed": 11,
+  "source_dataset": "Dataset_Original.h5",
+  "source_dataset_sha256": "6fcca6d35814c26869968cd6e8e22c0544c2db932a4c130a80246a6221ed8143",
+  "timestamp_utc": "2026-08-06T20:53:34.179284+00:00",
+  "training": {
+    "batch_size": 128,
+    "best_epoch": 20,
+    "best_validation_metric": 0.9866328992180802,
+    "cache_dir": "outputs\\experiments\\original_bands\\cache",
+    "checkpoint": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model\\outputs\\gpu_training\\improved_cnn_seed_11\\best_model.pt",
+    "device": {
+      "cuda_available": true,
+      "cuda_version_used_by_torch": "13.0",
+      "gpu_compute_capability": "12.0",
+      "gpu_memory_bytes": 8546484224,
+      "gpu_memory_gib": 7.95953369140625,
+      "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+      "mixed_precision_enabled": true,
+      "python_torch_version": "2.12.1+cu130",
+      "selected_device": "cuda"
+    },
+    "epochs_ran": 26,
+    "figures": [
+      "loss",
+      "accuracy",
+      "macro_f1",
+      "learning_rate",
+      "epoch_duration",
+      "gpu_memory"
+    ],
+    "mixed_precision": true,
+    "num_workers": 0,
+    "packages": {
+      "h5py": "3.16.0",
+      "matplotlib": "3.11.1",
+      "numpy": "2.3.5",
+      "pandas": "3.0.1",
+      "scikit-learn": "1.9.0",
+      "torch": "2.12.1+cu130"
+    },
+    "parameter_count": 145222,
+    "run_dir": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model\\outputs\\gpu_training\\improved_cnn_seed_11",
+    "seed": 11,
+    "status": "completed",
+    "stopping_reason": "early_stopping",
+    "training_seconds": 1470.3218352,
+    "validation_metrics": {
+      "accuracy": 0.9866666666666667,
+      "backward_seconds": 0.0,
+      "balanced_accuracy": 0.9866666666666667,
+      "checkpoint": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model\\outputs\\gpu_training\\improved_cnn_seed_11\\best_model.pt",
+      "cohen_kappa": 0.984,
+      "confusion_matrix": [
+        [
+          1500,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1500,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1500,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1496,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          1475,
+          15
+        ],
+        [
+          0,
+          0,
+          0,
+          72,
+          19,
+          1409
+        ]
+      ],
+      "cross_entropy_loss": 0.050560539099905225,
+      "data_wait_seconds": 0.6091149000039877,
+      "device": {
+        "cuda_available": true,
+        "cuda_version_used_by_torch": "13.0",
+        "gpu_compute_capability": "12.0",
+        "gpu_memory_bytes": 8546484224,
+        "gpu_memory_gib": 7.95953369140625,
+        "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+        "mixed_precision_enabled": true,
+        "python_torch_version": "2.12.1+cu130",
+        "selected_device": "cuda"
+      },
+      "elapsed_seconds": 8.114130299999943,
+      "forward_seconds": 7.32453489999898,
+      "host_to_device_seconds": 0.1355596999997033,
+      "loss": 0.050560539099905225,
+      "macro_f1": 0.9866328992180802,
+      "macro_precision": 0.9870246625034738,
+      "macro_recall": 0.9866666666666667,
+      "matthews_correlation_coefficient": 0.984086486778824,
+      "n": 9000,
+      "normalized_confusion_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.9973333333333333,
+          0.0026666666666666666,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.006666666666666667,
+          0.9833333333333333,
+          0.01
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.048,
+          0.012666666666666666,
+          0.9393333333333334
+        ]
+      ],
+      "optimizer_seconds": 0.0,
+      "peak_gpu_memory_bytes": 447139840,
+      "per_class": [
+        {
+          "class_id": 0,
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1500
+        },
+        {
+          "class_id": 1,
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1500
+        },
+        {
+          "class_id": 2,
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1500
+        },
+        {
+          "class_id": 3,
+          "f1": 0.9720597790773229,
+          "precision": 0.9480354879594424,
+          "recall": 0.9973333333333333,
+          "support": 1500
+        },
+        {
+          "class_id": 4,
+          "f1": 0.9839893262174783,
+          "precision": 0.9846461949265688,
+          "recall": 0.9833333333333333,
+          "support": 1500
+        },
+        {
+          "class_id": 5,
+          "f1": 0.9637482900136799,
+          "precision": 0.9894662921348315,
+          "recall": 0.9393333333333334,
+          "support": 1500
+        }
+      ],
+      "samples": 9000,
+      "samples_per_second": 1109.176173816196,
+      "split": "validation",
+      "support": [
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500
+      ],
+      "weighted_f1": 0.9866328992180801
+    },
+    "validation_metrics_from_best_checkpoint": {
+      "accuracy": 0.9866666666666667,
+      "backward_seconds": 0.0,
+      "balanced_accuracy": 0.9866666666666667,
+      "cohen_kappa": 0.984,
+      "confusion_matrix": [
+        [
+          1500,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1500,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          1500,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1496,
+          4,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          10,
+          1475,
+          15
+        ],
+        [
+          0,
+          0,
+          0,
+          72,
+          19,
+          1409
+        ]
+      ],
+      "cross_entropy_loss": 0.050560539099905225,
+      "data_wait_seconds": 0.4579753000025448,
+      "elapsed_seconds": 8.601410700000088,
+      "forward_seconds": 7.976660700001958,
+      "host_to_device_seconds": 0.1195235999985016,
+      "loss": 0.050560539099905225,
+      "macro_f1": 0.9866328992180802,
+      "macro_precision": 0.9870246625034738,
+      "macro_recall": 0.9866666666666667,
+      "matthews_correlation_coefficient": 0.984086486778824,
+      "n": 9000,
+      "normalized_confusion_matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.9973333333333333,
+          0.0026666666666666666,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.006666666666666667,
+          0.9833333333333333,
+          0.01
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          0.048,
+          0.012666666666666666,
+          0.9393333333333334
+        ]
+      ],
+      "optimizer_seconds": 0.0,
+      "peak_gpu_memory_bytes": 448896512,
+      "per_class": [
+        {
+          "class_id": 0,
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1500
+        },
+        {
+          "class_id": 1,
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1500
+        },
+        {
+          "class_id": 2,
+          "f1": 1.0,
+          "precision": 1.0,
+          "recall": 1.0,
+          "support": 1500
+        },
+        {
+          "class_id": 3,
+          "f1": 0.9720597790773229,
+          "precision": 0.9480354879594424,
+          "recall": 0.9973333333333333,
+          "support": 1500
+        },
+        {
+          "class_id": 4,
+          "f1": 0.9839893262174783,
+          "precision": 0.9846461949265688,
+          "recall": 0.9833333333333333,
+          "support": 1500
+        },
+        {
+          "class_id": 5,
+          "f1": 0.9637482900136799,
+          "precision": 0.9894662921348315,
+          "recall": 0.9393333333333334,
+          "support": 1500
+        }
+      ],
+      "samples": 9000,
+      "samples_per_second": 1046.3399916481035,
+      "support": [
+        1500,
+        1500,
+        1500,
+        1500,
+        1500,
+        1500
+      ],
+      "weighted_f1": 0.9866328992180801
+    }
+  }
+}

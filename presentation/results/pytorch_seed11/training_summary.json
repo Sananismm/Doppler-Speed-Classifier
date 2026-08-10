@@ -1,0 +1,201 @@
+{
+  "status": "completed",
+  "run_dir": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model\\outputs\\gpu_training\\improved_cnn_seed_11",
+  "checkpoint": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model\\outputs\\gpu_training\\improved_cnn_seed_11\\best_model.pt",
+  "best_epoch": 20,
+  "epochs_ran": 26,
+  "stopping_reason": "early_stopping",
+  "best_validation_metric": 0.9866328992180802,
+  "validation_metrics_from_best_checkpoint": {
+    "n": 9000,
+    "accuracy": 0.9866666666666667,
+    "balanced_accuracy": 0.9866666666666667,
+    "macro_precision": 0.9870246625034738,
+    "macro_recall": 0.9866666666666667,
+    "macro_f1": 0.9866328992180802,
+    "weighted_f1": 0.9866328992180801,
+    "matthews_correlation_coefficient": 0.984086486778824,
+    "cohen_kappa": 0.984,
+    "support": [
+      1500,
+      1500,
+      1500,
+      1500,
+      1500,
+      1500
+    ],
+    "per_class": [
+      {
+        "class_id": 0,
+        "support": 1500,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "class_id": 1,
+        "support": 1500,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "class_id": 2,
+        "support": 1500,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0
+      },
+      {
+        "class_id": 3,
+        "support": 1500,
+        "precision": 0.9480354879594424,
+        "recall": 0.9973333333333333,
+        "f1": 0.9720597790773229
+      },
+      {
+        "class_id": 4,
+        "support": 1500,
+        "precision": 0.9846461949265688,
+        "recall": 0.9833333333333333,
+        "f1": 0.9839893262174783
+      },
+      {
+        "class_id": 5,
+        "support": 1500,
+        "precision": 0.9894662921348315,
+        "recall": 0.9393333333333334,
+        "f1": 0.9637482900136799
+      }
+    ],
+    "confusion_matrix": [
+      [
+        1500,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        1500,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        1500,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        1496,
+        4,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        10,
+        1475,
+        15
+      ],
+      [
+        0,
+        0,
+        0,
+        72,
+        19,
+        1409
+      ]
+    ],
+    "normalized_confusion_matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.9973333333333333,
+        0.0026666666666666666,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.006666666666666667,
+        0.9833333333333333,
+        0.01
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        0.048,
+        0.012666666666666666,
+        0.9393333333333334
+      ]
+    ],
+    "loss": 0.050560539099905225,
+    "cross_entropy_loss": 0.050560539099905225,
+    "data_wait_seconds": 0.4579753000025448,
+    "host_to_device_seconds": 0.1195235999985016,
+    "forward_seconds": 7.976660700001958,
+    "backward_seconds": 0.0,
+    "optimizer_seconds": 0.0,
+    "samples": 9000,
+    "elapsed_seconds": 8.601410700000088,
+    "samples_per_second": 1046.3399916481035,
+    "peak_gpu_memory_bytes": 448896512
+  },
+  "training_seconds": 1470.3218352,
+  "parameter_count": 145222,
+  "device": {
+    "python_torch_version": "2.12.1+cu130",
+    "cuda_version_used_by_torch": "13.0",
+    "cuda_available": true,
+    "selected_device": "cuda",
+    "mixed_precision_enabled": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "gpu_compute_capability": "12.0",
+    "gpu_memory_bytes": 8546484224,
+    "gpu_memory_gib": 7.95953369140625
+  },
+  "seed": 11,
+  "cache_dir": "outputs\\experiments\\original_bands\\cache",
+  "batch_size": 128,
+  "num_workers": 0,
+  "mixed_precision": true
+}

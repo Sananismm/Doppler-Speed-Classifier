@@ -1,0 +1,16 @@
+{
+  "experiment_name": "overlap_bands",
+  "description": "Synthetic sensitivity study with overlapping Doppler-band definitions.",
+  "base_config": "original_bands.json",
+  "data": {
+    "classes": [
+      {"class_id": 0, "class_name": "stationary", "velocity_min_kmh": 0.0, "velocity_max_kmh": 2.0, "velocity_mean_kmh": 1.0, "velocity_std_kmh": 0.5},
+      {"class_id": 1, "class_name": "very_low", "velocity_min_kmh": 1.0, "velocity_max_kmh": 5.0, "velocity_mean_kmh": 3.0, "velocity_std_kmh": 0.75},
+      {"class_id": 2, "class_name": "low", "velocity_min_kmh": 4.0, "velocity_max_kmh": 8.0, "velocity_mean_kmh": 6.0, "velocity_std_kmh": 0.75},
+      {"class_id": 3, "class_name": "medium", "velocity_min_kmh": 7.0, "velocity_max_kmh": 11.0, "velocity_mean_kmh": 9.0, "velocity_std_kmh": 0.75},
+      {"class_id": 4, "class_name": "high", "velocity_min_kmh": 10.0, "velocity_max_kmh": 14.0, "velocity_mean_kmh": 12.0, "velocity_std_kmh": 0.75},
+      {"class_id": 5, "class_name": "very_high", "velocity_min_kmh": 13.0, "velocity_max_kmh": 17.0, "velocity_mean_kmh": 15.0, "velocity_std_kmh": 0.75}
+    ]
+  },
+  "reporting": {"output_root": "outputs/experiments/overlap_bands"}
+}

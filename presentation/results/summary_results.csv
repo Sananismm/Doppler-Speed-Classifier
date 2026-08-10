@@ -1,0 +1,8 @@
+model,accuracy,balanced_accuracy,macro_f1,n,note
+legacy_cnn_reserved_test,1.0,1.0,1.0,9000,legacy checkpoint; legacy contiguous split
+cnn_improved_smoke_seed_11_epoch_1,0.7943333333333333,0.7943333333333333,0.7440418135772942,9000,one-epoch smoke run; not a headline result
+phase_slope,0.16666666666666666,0.16666666666666666,0.047619047619047616,9000,new grouped random test
+fft_peak,0.16666666666666666,0.16666666666666666,0.047619047619047616,9000,new grouped random test
+handcrafted_nearest_centroid,0.201,0.20099999999999998,0.16762421430462848,9000,new grouped random test
+svm_rbf,0.67,0.6699999999999999,0.6636844128564299,9000,new grouped random test; SVM uses documented train subset
+ridge_regression_binned,0.2301111111111111,0.23011111111111113,0.19783246868849225,9000,new grouped random test

@@ -1,0 +1,5 @@
+{
+  "status": "completed",
+  "checkpoint": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model\\outputs\\gpu_training\\improved_cnn_seed_11\\best_model.pt",
+  "metrics": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model\\outputs\\gpu_training\\improved_cnn_seed_11\\test_metrics.json"
+}

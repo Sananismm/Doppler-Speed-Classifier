@@ -1,233 +1,100 @@
-# Doppler Speed Classifier
+# LoRa Doppler Speed Classifier
 
-This project builds a raw-I/Q Doppler speed classifier for LoRa packet captures. It starts from real stationary LoRa I/Q packets, creates controlled Doppler-shifted versions of those packets, and trains a 1D CNN to classify the resulting speed class directly from the raw I/Q waveform.
+This repository is a reproducible synthetic feasibility study for classifying six predefined Doppler-shift classes from stationary LoRa I/Q packet captures.
 
-## Project Idea
+## Scientific scope
 
-The original dataset does not contain measured speed labels. It contains raw LoRa packet frames and device/source labels. To create a speed-classification problem, the project applies synthetic Doppler shifts to the original complex I/Q samples.
+The source captures are stationary and do not contain experimentally measured vehicle-speed labels. The target classes are generated synthetically by applying controlled complex phase rotations to the original packets. Therefore, the results demonstrate synthetic Doppler-class separability only; they do not demonstrate real vehicle-speed classification, real-channel robustness, or deployment readiness.
 
-Each output packet is assigned one of six speed classes:
+The primary defensible claim is:
 
-| Class ID | Class Name | Velocity Range | Mean Velocity |
-|---:|---|---:|---:|
-| 0 | `stationary` | `0 km/h` | `0 km/h` |
-| 1 | `very_low` | `5-15 km/h` | `10 km/h` |
-| 2 | `low` | `25-35 km/h` | `30 km/h` |
-| 3 | `medium` | `70-90 km/h` | `80 km/h` |
-| 4 | `high` | `120-160 km/h` | `140 km/h` |
-| 5 | `very_high` | `200-260 km/h` | `230 km/h` |
+> A 1D CNN classified six predefined synthetic Doppler-shift classes applied to stationary LoRa I/Q packets under a frame-disjoint synthetic evaluation protocol.
 
-The selected velocity for each packet is sampled from a truncated normal distribution for its class. That velocity is converted into a Doppler frequency shift and applied to the complex I/Q signal.
-
-## Dataset Format
-
-The expected original HDF5 dataset is:
+## Clean repository layout
 
 ```text
-/data   shape = (10000, 16384)
-/CFO    shape = (1, 10000)
-/RSS    shape = (1, 10000)
-/label  shape = (1, 10000)
+configs/                 JSON experiment configurations
+src/rigorous_study/      reusable data, signal, model, metric, and reporting code
+scripts/                 audit, manifest, cache, training, evaluation, baseline, and report entry points
+tests/                   automated leakage, signal, metric, and model tests
+presentation/            concise paper/presentation artifacts and executed results
+DATASET_CARD.md          source-data meaning and limitations
+MODEL_CARD.md            model scope, inputs, and limitations
+EXPERIMENTS.md           experiment matrix and statistical conventions
+REPRODUCIBILITY.md       environment and exact reproduction commands
+FUTURE_REAL_DATA_SCHEMA.md  schema for future movement-labeled captures
+requirements.txt         pinned/compatible Python dependencies
 ```
 
-Each row of `/data` is one packet/frame:
+Raw HDF5 data, generated CSVs, NumPy caches, virtual environments, and temporary files are intentionally excluded from the repository. The original implementation and large local artifacts were preserved in a dated sibling archive during cleanup.
+
+## Data format
+
+The expected source file is `Dataset_Original.h5` with the following datasets:
 
 ```text
-I0, Q0, I1, Q1, I2, Q2, ...
+/data   (10000, 16384)  interleaved I0,Q0,I1,Q1,... float values
+/CFO    (1, 10000)      source carrier-frequency-offset metadata
+/RSS    (1, 10000)      received-signal-strength metadata
+/label  (1, 10000)      source/device labels, not speed labels
 ```
 
-So each packet contains:
+Each row contains 8,192 complex samples. The model input is an 8,192 x 2 tensor containing I and Q channels after per-packet DC removal and RMS normalization. No test-set normalization statistics are fitted.
 
-```text
-16384 float values
-= 8192 complex I/Q samples
-= CNN input shape 8192 x 2
+## Leakage-safe protocol
+
+Unique original frame IDs are split before synthetic class variants are generated:
+
+- 70% train, 15% validation, 15% final test;
+- deterministic grouped splitting with configurable seeds;
+- all six variants derived from one original frame remain in one split;
+- validation selects checkpoints and the final test split is protected from training/model selection;
+- manifests are written in CSV and JSON formats with frame, device, split, class, shift, and seed metadata;
+- assertions fail if a frame ID crosses split boundaries.
+
+## Main commands
+
+Run these from the repository root. The source HDF5 and generated class data must be supplied locally because they are not committed.
+
+```powershell
+python -m pytest -q tests
+python scripts/audit_dataset.py --config configs/original_bands.json
+python scripts/build_manifests.py --config configs/original_bands.json
+python scripts/build_cache.py --config configs/original_bands.json
+python scripts/validate_dataset.py --config configs/original_bands.json --manifest outputs/experiments/original_bands/manifests/synthetic_manifest.csv --cache-dir outputs/experiments/original_bands/cache
 ```
 
-The original `/label` values are device/source labels, not speed labels. Speed labels are generated by the Doppler simulation step.
+Run the PyTorch/CUDA improved CNN:
 
-## Doppler Simulation
-
-For each speed class, the script samples a velocity:
-
-```text
-v_kmh ~ truncated_normal(mean, std, min, max)
+```powershell
+python scripts/train_pytorch.py --config configs/improved_cnn.json --seed 11 --device auto --run-name improved_cnn_seed_11
+python scripts/evaluate_pytorch.py --config configs/improved_cnn.json --checkpoint outputs/gpu_training/improved_cnn_seed_11/best_model.pt --split test --allow-test-evaluation --device auto
+python scripts/run_multiseed_pytorch.py --config configs/improved_cnn.json --device auto --seeds 11 22 33 44 55
 ```
 
-The velocity is converted to meters per second:
+Run the implemented baselines and optional studies:
 
-```text
-v_mps = v_kmh * 1000 / 3600
+```powershell
+python scripts/run_baselines.py --config configs/original_bands.json --manifest outputs/experiments/original_bands/manifests/synthetic_manifest.csv --cache-dir outputs/experiments/original_bands/cache
+python scripts/run_regression.py --config configs/original_bands.json --manifest outputs/experiments/original_bands/manifests/synthetic_manifest.csv --cache-dir outputs/experiments/original_bands/cache --features-dir outputs/experiments/original_bands/baselines_with_deps
+python scripts/run_robustness.py --config configs/original_bands.json --run-dir outputs/experiments/original_bands/runs/cnn_improved_seed_11
+python scripts/generate_report.py --config configs/original_bands.json
 ```
 
-Then Doppler frequency is calculated as:
+Use `--help` on any script for the complete interface. Generated artifacts go under `outputs/` and are intentionally ignored by Git; source code and configurations remain versioned.
 
-```text
-fd = (v_mps / c) * fc
-```
+## Executed results kept for presentation
 
-where:
+See [`presentation/README.md`](presentation/README.md) for the exact completed/blocked status and the compact result bundle. The executed CUDA study reported:
 
-```text
-fd = Doppler frequency shift in Hz
-c  = speed of light
-fc = carrier frequency
-```
+- seed-11 untouched-test accuracy: 0.988222, macro-F1: 0.988209;
+- four completed seeds (11, 22, 33, 55): accuracy mean 0.989472, SD 0.003997; macro-F1 mean 0.989460, SD 0.003998;
+- seed 44 was attempted twice and stalled during training, so it was excluded rather than imputed;
+- the RBF-SVM baseline achieved accuracy 0.670000 on the same grouped test set;
+- signal-processing baselines and spectrogram/full robustness studies are documented without overstating incomplete results.
 
-The Doppler shift is applied by rotating the phase of the complex I/Q samples:
+These numbers are synthetic-study results, not real-world speed measurements.
 
-```text
-IQ_after[n] = IQ_before[n] * exp(j * 2*pi * fd * n / fs)
-```
+## Research limitations
 
-where:
-
-```text
-n  = sample index
-fs = sampling frequency
-```
-
-A low velocity produces a small Doppler shift and slow phase rotation. A high velocity produces a larger Doppler shift and faster phase rotation. This is how the project creates slow, medium, and fast motion classes from the original stationary packets.
-
-## CNN Input Pipeline
-
-The model is trained on raw I/Q only. Metadata such as velocity, Doppler frequency, RSS, CFO, and direction is not used as model input.
-
-The preprocessing step:
-
-1. Reads one interleaved I/Q packet row.
-2. Splits the row into `I` and `Q` channels.
-3. Removes per-packet DC offset.
-4. Applies RMS normalization.
-5. Stacks the signal as `8192 x 2`.
-
-The final tensor shape is:
-
-```text
-packets x 8192 x 2
-```
-
-## CNN Architecture
-
-The model is a 1D convolutional neural network:
-
-```text
-Input: 8192 x 2
-
-GaussianNoise(stddev=0.01)
-
-Conv1D: 32 filters, kernel size 9, ReLU
-BatchNormalization
-MaxPooling1D(pool size 2)
-SpatialDropout1D(0.10)
-
-Conv1D: 64 filters, kernel size 9, ReLU
-BatchNormalization
-MaxPooling1D(pool size 2)
-SpatialDropout1D(0.15)
-
-Conv1D: 96 filters, kernel size 7, ReLU
-BatchNormalization
-MaxPooling1D(pool size 2)
-SpatialDropout1D(0.20)
-
-Conv1D: 128 filters, kernel size 5, ReLU
-BatchNormalization
-MaxPooling1D(pool size 2)
-SpatialDropout1D(0.25)
-
-GlobalAveragePooling1D
-
-Dense: 96 neurons, ReLU
-BatchNormalization
-Dropout(0.40)
-
-Dense: 6 neurons, Softmax
-```
-
-The 1D filters slide along the time/sample axis of the I/Q packet. Early filters learn local waveform and phase patterns. Deeper filters learn higher-level Doppler-related patterns. The final softmax layer outputs one probability for each speed class.
-
-## Output Classes
-
-The output vector has six probabilities:
-
-```text
-[P(stationary), P(very_low), P(low), P(medium), P(high), P(very_high)]
-```
-
-The predicted class is the index with the highest probability.
-
-## Training Setup
-
-Training uses:
-
-```text
-Loss: sparse categorical crossentropy
-Optimizer: Adam
-Initial learning rate: 0.001
-Batch size: 32
-Max epochs: 50
-Weight decay: 0.0001
-Dense dropout: 0.40
-Input noise stddev: 0.01
-Early stopping patience: 8
-Learning-rate reduction factor: 0.5
-```
-
-The train/validation split is based on `original_frame_index`, not random output rows. This helps avoid leakage where Doppler-modified versions of the same original frame appear in both training and validation sets.
-
-## Main Files
-
-| File | Purpose |
-|---|---|
-| `create_lora_doppler_iq_csvs_normal.py` | Reads the original H5 file and creates Doppler-shifted class CSVs. |
-| `train_raw_iq_1d_cnn.py` | Builds the raw-I/Q cache and trains the 1D CNN. |
-| `predict_raw_iq_1d_cnn.py` | Runs inference on interleaved I/Q CSV packets. |
-| `generate_speed_spectrogram_dataset.py` | Creates spectrogram-style visual data from packet signals. |
-| `generate_report_figures.py` | Generates figures for reporting. |
-| `lora_speed_config.py` | Stores speed class names and labels for related workflows. |
-
-## Reproduction Steps
-
-Install the required Python packages:
-
-```bash
-pip install numpy pandas h5py tensorflow matplotlib
-```
-
-Place the original HDF5 file in the project directory:
-
-```text
-Dataset_Original.h5
-```
-
-Generate Doppler-shifted I/Q CSV files:
-
-```bash
-python create_lora_doppler_iq_csvs_normal.py
-```
-
-Train the raw-I/Q CNN:
-
-```bash
-python train_raw_iq_1d_cnn.py
-```
-
-Run prediction:
-
-```bash
-python predict_raw_iq_1d_cnn.py --csv path/to/input_iq_interleaved.csv
-```
-
-## Ignored Data And Generated Outputs
-
-The original dataset and generated CSV/data outputs are intentionally ignored by git because they are large generated artifacts:
-
-```text
-Dataset_Original.h5
-doppler_iq_csv_outputs_normal/
-speed_spectrogram_dataset/
-raw_iq_1d_cnn_cache/
-```
-
-These files can be regenerated locally from the source scripts.
+The source data are stationary. Synthetic Doppler shifts may be easier than real motion and do not reproduce measured geometry, oscillator drift, multipath, fading, timing error, or capture-session variation. Real movement-labeled captures and completed multi-seed/robustness comparisons remain necessary before making real-world speed-classification or deployment claims.
