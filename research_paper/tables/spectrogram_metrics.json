@@ -1,0 +1,4 @@
+{
+  "status": "blocked",
+  "reason": "TensorFlow is not installed; spectrogram CNN cannot run."
+}

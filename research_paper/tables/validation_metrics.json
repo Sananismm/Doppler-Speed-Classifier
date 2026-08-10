@@ -1,0 +1,476 @@
+{
+  "n": 9000,
+  "accuracy": 0.9866666666666667,
+  "balanced_accuracy": 0.9866666666666667,
+  "macro_precision": 0.9870246625034738,
+  "macro_recall": 0.9866666666666667,
+  "macro_f1": 0.9866328992180802,
+  "weighted_f1": 0.9866328992180801,
+  "matthews_correlation_coefficient": 0.984086486778824,
+  "cohen_kappa": 0.984,
+  "support": [
+    1500,
+    1500,
+    1500,
+    1500,
+    1500,
+    1500
+  ],
+  "per_class": [
+    {
+      "class_id": 0,
+      "support": 1500,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "class_id": 1,
+      "support": 1500,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "class_id": 2,
+      "support": 1500,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0
+    },
+    {
+      "class_id": 3,
+      "support": 1500,
+      "precision": 0.9480354879594424,
+      "recall": 0.9973333333333333,
+      "f1": 0.9720597790773229
+    },
+    {
+      "class_id": 4,
+      "support": 1500,
+      "precision": 0.9846461949265688,
+      "recall": 0.9833333333333333,
+      "f1": 0.9839893262174783
+    },
+    {
+      "class_id": 5,
+      "support": 1500,
+      "precision": 0.9894662921348315,
+      "recall": 0.9393333333333334,
+      "f1": 0.9637482900136799
+    }
+  ],
+  "confusion_matrix": [
+    [
+      1500,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      1500,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1500,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      1496,
+      4,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      10,
+      1475,
+      15
+    ],
+    [
+      0,
+      0,
+      0,
+      72,
+      19,
+      1409
+    ]
+  ],
+  "normalized_confusion_matrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.9973333333333333,
+      0.0026666666666666666,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.006666666666666667,
+      0.9833333333333333,
+      0.01
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      0.048,
+      0.012666666666666666,
+      0.9393333333333334
+    ]
+  ],
+  "cross_entropy_loss": 0.050560539099905225,
+  "top_2_accuracy": 0.9953333333333333,
+  "brier_score": 0.023017825526770692,
+  "loss": 0.050560539099905225,
+  "data_wait_seconds": 1.1818912000308046,
+  "host_to_device_seconds": 0.13364279998495476,
+  "forward_seconds": 2.4124199000143562,
+  "backward_seconds": 0.0,
+  "optimizer_seconds": 0.0,
+  "samples": 9000,
+  "elapsed_seconds": 3.8009123999945587,
+  "samples_per_second": 2367.852518782828,
+  "peak_gpu_memory_bytes": 413588480,
+  "expected_calibration_error": 0.0036469262440999824,
+  "maximum_calibration_error": 0.28278719385464984,
+  "negative_log_likelihood": 0.0505611754810771,
+  "reliability": [
+    {
+      "lower": 0.3333333333333333,
+      "upper": 0.4,
+      "count": 3,
+      "accuracy": 0.6666666666666666,
+      "confidence": 0.3838794728120168
+    },
+    {
+      "lower": 0.4,
+      "upper": 0.4666666666666667,
+      "count": 7,
+      "accuracy": 0.2857142857142857,
+      "confidence": 0.4381693942206247
+    },
+    {
+      "lower": 0.4666666666666667,
+      "upper": 0.5333333333333333,
+      "count": 8,
+      "accuracy": 0.75,
+      "confidence": 0.49999162182211876
+    },
+    {
+      "lower": 0.5333333333333333,
+      "upper": 0.6,
+      "count": 14,
+      "accuracy": 0.5,
+      "confidence": 0.5641948112419674
+    },
+    {
+      "lower": 0.6,
+      "upper": 0.6666666666666666,
+      "count": 23,
+      "accuracy": 0.8260869565217391,
+      "confidence": 0.6347646246785703
+    },
+    {
+      "lower": 0.6666666666666666,
+      "upper": 0.7333333333333333,
+      "count": 34,
+      "accuracy": 0.6764705882352942,
+      "confidence": 0.7011580660062677
+    },
+    {
+      "lower": 0.7333333333333333,
+      "upper": 0.8,
+      "count": 39,
+      "accuracy": 0.6923076923076923,
+      "confidence": 0.769619460289295
+    },
+    {
+      "lower": 0.8,
+      "upper": 0.8666666666666667,
+      "count": 43,
+      "accuracy": 0.7674418604651163,
+      "confidence": 0.8355058805887089
+    },
+    {
+      "lower": 0.8666666666666667,
+      "upper": 0.9333333333333333,
+      "count": 88,
+      "accuracy": 0.7613636363636364,
+      "confidence": 0.9075998650355772
+    },
+    {
+      "lower": 0.9333333333333333,
+      "upper": 1.0,
+      "count": 8741,
+      "accuracy": 0.9946230408420089,
+      "confidence": 0.9950757930049934
+    }
+  ],
+  "confidence_histogram": [
+    {
+      "lower": 0.0,
+      "upper": 0.1,
+      "count": 0,
+      "mean_confidence": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "lower": 0.1,
+      "upper": 0.2,
+      "count": 0,
+      "mean_confidence": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "lower": 0.2,
+      "upper": 0.30000000000000004,
+      "count": 0,
+      "mean_confidence": 0.0,
+      "accuracy": 0.0
+    },
+    {
+      "lower": 0.30000000000000004,
+      "upper": 0.4,
+      "count": 3,
+      "mean_confidence": 0.3838794728120168,
+      "accuracy": 0.6666666666666666
+    },
+    {
+      "lower": 0.4,
+      "upper": 0.5,
+      "count": 11,
+      "mean_confidence": 0.45302521911534394,
+      "accuracy": 0.36363636363636365
+    },
+    {
+      "lower": 0.5,
+      "upper": 0.6000000000000001,
+      "count": 18,
+      "mean_confidence": 0.5545871489577823,
+      "accuracy": 0.6111111111111112
+    },
+    {
+      "lower": 0.6000000000000001,
+      "upper": 0.7000000000000001,
+      "count": 40,
+      "mean_confidence": 0.6561943009495735,
+      "accuracy": 0.85
+    },
+    {
+      "lower": 0.7000000000000001,
+      "upper": 0.8,
+      "count": 56,
+      "mean_confidence": 0.7536847772342818,
+      "accuracy": 0.625
+    },
+    {
+      "lower": 0.8,
+      "upper": 0.9,
+      "count": 71,
+      "mean_confidence": 0.8536903874974855,
+      "accuracy": 0.7605633802816901
+    },
+    {
+      "lower": 0.9,
+      "upper": 1.0,
+      "count": 8801,
+      "mean_confidence": 0.994562098640242,
+      "accuracy": 0.9930689694352914
+    }
+  ],
+  "accuracy_vs_coverage": [
+    {
+      "coverage": 0.04766666666666667,
+      "accuracy": 1.0,
+      "accepted": 429,
+      "mean_confidence": 1.0
+    },
+    {
+      "coverage": 0.09522222222222222,
+      "accuracy": 1.0,
+      "accepted": 857,
+      "mean_confidence": 1.0
+    },
+    {
+      "coverage": 0.1428888888888889,
+      "accuracy": 1.0,
+      "accepted": 1286,
+      "mean_confidence": 1.0
+    },
+    {
+      "coverage": 0.19044444444444444,
+      "accuracy": 1.0,
+      "accepted": 1714,
+      "mean_confidence": 1.0
+    },
+    {
+      "coverage": 0.2381111111111111,
+      "accuracy": 1.0,
+      "accepted": 2143,
+      "mean_confidence": 1.0
+    },
+    {
+      "coverage": 0.2856666666666667,
+      "accuracy": 1.0,
+      "accepted": 2571,
+      "mean_confidence": 1.0
+    },
+    {
+      "coverage": 0.3333333333333333,
+      "accuracy": 1.0,
+      "accepted": 3000,
+      "mean_confidence": 1.0
+    },
+    {
+      "coverage": 0.381,
+      "accuracy": 1.0,
+      "accepted": 3429,
+      "mean_confidence": 1.0
+    },
+    {
+      "coverage": 0.4285555555555556,
+      "accuracy": 1.0,
+      "accepted": 3857,
+      "mean_confidence": 1.0
+    },
+    {
+      "coverage": 0.4762222222222222,
+      "accuracy": 1.0,
+      "accepted": 4286,
+      "mean_confidence": 0.9999999989430814
+    },
+    {
+      "coverage": 0.5237777777777778,
+      "accuracy": 1.0,
+      "accepted": 4714,
+      "mean_confidence": 0.9999999882156282
+    },
+    {
+      "coverage": 0.5714444444444444,
+      "accuracy": 1.0,
+      "accepted": 5143,
+      "mean_confidence": 0.9999999792548485
+    },
+    {
+      "coverage": 0.619,
+      "accuracy": 1.0,
+      "accepted": 5571,
+      "mean_confidence": 0.9999999682878896
+    },
+    {
+      "coverage": 0.6666666666666666,
+      "accuracy": 0.9998333333333334,
+      "accepted": 6000,
+      "mean_confidence": 0.9999863090217114
+    },
+    {
+      "coverage": 0.7143333333333334,
+      "accuracy": 0.9986000933271115,
+      "accepted": 6429,
+      "mean_confidence": 0.9997139161177122
+    },
+    {
+      "coverage": 0.7618888888888888,
+      "accuracy": 0.9986874726556804,
+      "accepted": 6857,
+      "mean_confidence": 0.9990663859540665
+    },
+    {
+      "coverage": 0.8095555555555556,
+      "accuracy": 0.9987647543233599,
+      "accepted": 7286,
+      "mean_confidence": 0.9983724937918682
+    },
+    {
+      "coverage": 0.8571111111111112,
+      "accuracy": 0.9987036556909515,
+      "accepted": 7714,
+      "mean_confidence": 0.9976582857868292
+    },
+    {
+      "coverage": 0.9047777777777778,
+      "accuracy": 0.9987719513692742,
+      "accepted": 8143,
+      "mean_confidence": 0.9968783531686122
+    },
+    {
+      "coverage": 0.9523333333333334,
+      "accuracy": 0.9978998949947497,
+      "accepted": 8571,
+      "mean_confidence": 0.9958616123985569
+    },
+    {
+      "coverage": 1.0,
+      "accuracy": 0.9866666666666667,
+      "accepted": 9000,
+      "mean_confidence": 0.9887027390797933
+    }
+  ],
+  "checkpoint": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model\\outputs\\gpu_training\\improved_cnn_seed_11\\best_model.pt",
+  "split": "validation",
+  "device": {
+    "python_torch_version": "2.12.1+cu130",
+    "cuda_version_used_by_torch": "13.0",
+    "cuda_available": true,
+    "selected_device": "cuda",
+    "mixed_precision_enabled": true,
+    "gpu_name": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "gpu_compute_capability": "12.0",
+    "gpu_memory_bytes": 8546484224,
+    "gpu_memory_gib": 7.95953369140625
+  },
+  "accuracy_wilson_95": [
+    0.9840808213085006,
+    0.9888372426161134
+  ],
+  "figures": [
+    "confusion_matrix",
+    "normalized_confusion_matrix",
+    "per_class_metrics",
+    "reliability_diagram",
+    "confidence_histogram",
+    "accuracy_vs_coverage"
+  ]
+}

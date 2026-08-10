@@ -1,0 +1,8 @@
+{
+  "seed": 44,
+  "status": "blocked",
+  "attempts": 2,
+  "reason": "Two clean CUDA attempts stalled in the epoch-17 region after epoch 16. No new training history or checkpoint was written for more than seven minutes during the second attempt; both processes were terminated after bounded monitoring.",
+  "included_in_aggregate": false,
+  "test_evaluation_completed": false
+}

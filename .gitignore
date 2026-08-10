@@ -40,3 +40,8 @@ Thumbs.db
 !presentation/
 !presentation/**
 !presentation/**/*.csv
+
+# Research-paper results bundle is intentionally versioned.
+!research_paper/
+!research_paper/**
+!research_paper/**/*.csv

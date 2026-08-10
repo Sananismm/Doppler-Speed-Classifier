@@ -1,0 +1,215 @@
+{
+  "status": "completed",
+  "model": "ImprovedCNN1D",
+  "requested_seeds": [
+    11,
+    22,
+    33,
+    55
+  ],
+  "completed": [
+    {
+      "seed": 11,
+      "accuracy": 0.9882222222222222,
+      "balanced_accuracy": 0.9882222222222223,
+      "macro_precision": 0.9883718648312912,
+      "macro_recall": 0.9882222222222223,
+      "macro_f1": 0.9882085201307045,
+      "weighted_f1": 0.9882085201307045,
+      "cross_entropy_loss": 0.04260885631375843,
+      "matthews_correlation_coefficient": 0.9859028755275575,
+      "cohen_kappa": 0.9858666666666667,
+      "training_seconds": 1470.3218352,
+      "inference_seconds": 8.533594800000174,
+      "parameter_count": 145222,
+      "best_epoch": 20,
+      "epochs_ran": 26,
+      "stopping_reason": "early_stopping",
+      "reused_completed_run": true,
+      "run_dir": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model\\outputs\\gpu_training\\improved_cnn_seed_11"
+    },
+    {
+      "seed": 22,
+      "accuracy": 0.9917777777777778,
+      "balanced_accuracy": 0.9917777777777776,
+      "macro_precision": 0.9917898745533655,
+      "macro_recall": 0.9917777777777776,
+      "macro_f1": 0.9917663848099122,
+      "weighted_f1": 0.9917663848099122,
+      "cross_entropy_loss": 0.021528871430291068,
+      "matthews_correlation_coefficient": 0.990140389025541,
+      "cohen_kappa": 0.9901333333333333,
+      "training_seconds": 1022.1045828000006,
+      "inference_seconds": 2.21033239999997,
+      "parameter_count": 145222,
+      "best_epoch": 28,
+      "epochs_ran": 34,
+      "stopping_reason": "early_stopping",
+      "reused_completed_run": true,
+      "run_dir": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model\\outputs\\gpu_training\\multiseed_improved_cnn\\seed_22"
+    },
+    {
+      "seed": 33,
+      "accuracy": 0.9934444444444445,
+      "balanced_accuracy": 0.9934444444444446,
+      "macro_precision": 0.9934822871653002,
+      "macro_recall": 0.9934444444444446,
+      "macro_f1": 0.9934327512023886,
+      "weighted_f1": 0.9934327512023887,
+      "cross_entropy_loss": 0.019226257112291124,
+      "matthews_correlation_coefficient": 0.9921455625214133,
+      "cohen_kappa": 0.9921333333333333,
+      "training_seconds": 1048.9183418000002,
+      "inference_seconds": 2.2329257000001235,
+      "parameter_count": 145222,
+      "best_epoch": 37,
+      "epochs_ran": 40,
+      "stopping_reason": "max_epochs",
+      "reused_completed_run": true,
+      "run_dir": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model\\outputs\\gpu_training\\multiseed_improved_cnn\\seed_33"
+    },
+    {
+      "seed": 55,
+      "accuracy": 0.9844444444444445,
+      "balanced_accuracy": 0.9844444444444446,
+      "macro_precision": 0.9848301469142143,
+      "macro_recall": 0.9844444444444446,
+      "macro_f1": 0.9844311914076999,
+      "weighted_f1": 0.9844311914076999,
+      "cross_entropy_loss": 0.05998039178053538,
+      "matthews_correlation_coefficient": 0.981418233317638,
+      "cohen_kappa": 0.9813333333333334,
+      "training_seconds": 525.3051768000005,
+      "inference_seconds": 2.234791700000642,
+      "parameter_count": 145222,
+      "best_epoch": 14,
+      "epochs_ran": 20,
+      "stopping_reason": "early_stopping",
+      "reused_completed_run": true,
+      "run_dir": "C:\\Users\\Muhammad Sanan\\OneDrive\\Documents\\Doc\\Doppler speed model\\outputs\\gpu_training\\seed55_attempt\\seed_55"
+    }
+  ],
+  "blocked": [],
+  "excluded": [
+    {
+      "seed": 44,
+      "status": "blocked",
+      "attempts": 2,
+      "reason": "Repeated CUDA stall in the epoch-17 region after epoch 16; no new artifacts were written for more than seven minutes during the second clean attempt.",
+      "included_in_aggregate": false,
+      "test_evaluation_completed": false
+    }
+  ],
+  "packages": {
+    "numpy": "2.3.5",
+    "pandas": "3.0.1",
+    "torch": "2.12.1+cu130",
+    "matplotlib": "3.11.1",
+    "h5py": "3.16.0",
+    "scikit-learn": "1.9.0"
+  },
+  "aggregate": {
+    "n_seeds": 4,
+    "metrics": {
+      "accuracy": {
+        "mean": 0.9894722222222223,
+        "std": 0.003997298470433297,
+        "median": 0.99,
+        "min": 0.9844444444444445,
+        "max": 0.9934444444444445,
+        "ci95_mean_normal_approx": [
+          0.9855549417035492,
+          0.9933895027408954
+        ]
+      },
+      "balanced_accuracy": {
+        "mean": 0.9894722222222223,
+        "std": 0.003997298470433254,
+        "median": 0.99,
+        "min": 0.9844444444444446,
+        "max": 0.9934444444444446,
+        "ci95_mean_normal_approx": [
+          0.9855549417035493,
+          0.9933895027408953
+        ]
+      },
+      "macro_f1": {
+        "mean": 0.9894597118876762,
+        "std": 0.003998219620309464,
+        "median": 0.9899874524703083,
+        "min": 0.9844311914076999,
+        "max": 0.9934327512023886,
+        "ci95_mean_normal_approx": [
+          0.9855415286587124,
+          0.9933778951166401
+        ]
+      },
+      "weighted_f1": {
+        "mean": 0.9894597118876762,
+        "std": 0.003998219620309501,
+        "median": 0.9899874524703083,
+        "min": 0.9844311914076999,
+        "max": 0.9934327512023887,
+        "ci95_mean_normal_approx": [
+          0.9855415286587123,
+          0.9933778951166402
+        ]
+      },
+      "cross_entropy_loss": {
+        "mean": 0.035836094159219,
+        "std": 0.019230190879355263,
+        "median": 0.03206886387202475,
+        "min": 0.019226257112291124,
+        "max": 0.05998039178053538,
+        "ci95_mean_normal_approx": [
+          0.016990853389920648,
+          0.054681334928517344
+        ]
+      },
+      "matthews_correlation_coefficient": {
+        "mean": 0.9874017650980373,
+        "std": 0.004762807208704618,
+        "median": 0.9880216322765493,
+        "min": 0.981418233317638,
+        "max": 0.9921455625214133,
+        "ci95_mean_normal_approx": [
+          0.9827342998009483,
+          0.9920692303951264
+        ]
+      },
+      "cohen_kappa": {
+        "mean": 0.9873666666666667,
+        "std": 0.004796758164519924,
+        "median": 0.988,
+        "min": 0.9813333333333334,
+        "max": 0.9921333333333333,
+        "ci95_mean_normal_approx": [
+          0.9826659300442591,
+          0.9920674032890744
+        ]
+      },
+      "training_seconds": {
+        "mean": 1016.6624841500003,
+        "std": 386.56990185985006,
+        "median": 1035.5114623000004,
+        "min": 525.3051768000005,
+        "max": 1470.3218352,
+        "ci95_mean_normal_approx": [
+          637.8309415814974,
+          1395.4940267185032
+        ]
+      },
+      "parameter_count": {
+        "mean": 145222.0,
+        "std": 0.0,
+        "median": 145222.0,
+        "min": 145222.0,
+        "max": 145222.0,
+        "ci95_mean_normal_approx": [
+          145222.0,
+          145222.0
+        ]
+      }
+    }
+  }
+}

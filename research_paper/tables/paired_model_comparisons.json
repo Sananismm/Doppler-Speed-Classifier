@@ -1,0 +1,56 @@
+{
+  "test_count": 9000,
+  "comparisons": {
+    "phase_slope_vs_fft_peak": {
+      "first_correct_second_wrong": 1500,
+      "first_wrong_second_correct": 1500,
+      "discordant": 3000,
+      "exact_two_sided_p": 1.0,
+      "absolute_accuracy_difference": 0.0,
+      "holm_adjusted_p": 1.0
+    },
+    "phase_slope_vs_handcrafted_nearest_centroid": {
+      "first_correct_second_wrong": 1143,
+      "first_wrong_second_correct": 1452,
+      "discordant": 2595,
+      "exact_two_sided_p": 1.4205597295475321e-09,
+      "absolute_accuracy_difference": 0.034333333333333334,
+      "holm_adjusted_p": 2.8411194590950643e-09
+    },
+    "phase_slope_vs_svm_rbf": {
+      "first_correct_second_wrong": 636,
+      "first_wrong_second_correct": 5166,
+      "discordant": 5802,
+      "exact_two_sided_p": 0.0,
+      "absolute_accuracy_difference": 0.5033333333333333,
+      "p_value_note": "Below floating-point resolution; stored as 0.0 rather than interpreted as literally zero.",
+      "holm_adjusted_p": 0.0
+    },
+    "fft_peak_vs_handcrafted_nearest_centroid": {
+      "first_correct_second_wrong": 977,
+      "first_wrong_second_correct": 1286,
+      "discordant": 2263,
+      "exact_two_sided_p": 8.911235877190466e-11,
+      "absolute_accuracy_difference": 0.034333333333333334,
+      "holm_adjusted_p": 2.67337076315714e-10
+    },
+    "fft_peak_vs_svm_rbf": {
+      "first_correct_second_wrong": 754,
+      "first_wrong_second_correct": 5284,
+      "discordant": 6038,
+      "exact_two_sided_p": 0.0,
+      "absolute_accuracy_difference": 0.5033333333333333,
+      "p_value_note": "Below floating-point resolution; stored as 0.0 rather than interpreted as literally zero.",
+      "holm_adjusted_p": 0.0
+    },
+    "handcrafted_nearest_centroid_vs_svm_rbf": {
+      "first_correct_second_wrong": 397,
+      "first_wrong_second_correct": 4618,
+      "discordant": 5015,
+      "exact_two_sided_p": 0.0,
+      "absolute_accuracy_difference": 0.469,
+      "p_value_note": "Below floating-point resolution; stored as 0.0 rather than interpreted as literally zero.",
+      "holm_adjusted_p": 0.0
+    }
+  }
+}
